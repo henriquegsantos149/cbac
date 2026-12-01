@@ -403,6 +403,7 @@ body:has(#ticket-dialog[open]) { overflow:hidden; }
 .schedule-slots li p { margin:5px 0 0; font-size:.9rem; line-height:1.5; }
 .schedule-slots .schedule-break { padding:10px 12px; background:#eef1e9; border:0; border-radius:6px; grid-template-columns:auto 1fr; align-items:center; gap:12px; }
 .schedule-slots .schedule-break p { margin:0; }
+.workshop-label { color:var(--forest); }
 @media(max-width:600px) {
   .schedule.schedule-detailed article { display:block; }
   .schedule-detailed article > h3 { margin-top:14px; }
