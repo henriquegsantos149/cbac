@@ -292,11 +292,12 @@ footer .social-links { justify-content:center; }
 .reviews-layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr); align-items:center; gap:clamp(24px,5vw,80px); }
 .reviews-intro > p { max-width:34ch; color:#d4e0d5; }
 .review-window { overflow:hidden; min-width:0; border-block:1px solid #ffffff30; padding-block:16px; }
-.review-track { display:flex; width:max-content; animation:review-scroll 34s linear infinite; }
+.review-track { display:flex; width:max-content; animation:review-scroll var(--review-duration, 30s) linear infinite; animation-play-state:paused; }
+.review-track.is-running { animation-play-state:running; }
 .review-group { display:flex; align-items:center; gap:16px; padding-right:16px; flex:none; }
 .review-column { display:grid; justify-items:center; gap:12px; }
-.review-group img { display:block; width:auto; height:auto; max-width:260px; max-height:420px; border-radius:10px; outline:1px solid #ffffff25; }
-.review-column:has(img + img) img { max-height:210px; }
+.review-group img { display:block; width:var(--review-width); height:var(--review-height); flex:none; border-radius:10px; outline:1px solid #ffffff25; }
+
 @media(max-width:760px) {
   .reviews-layout { grid-template-columns:minmax(0,1fr); }
   #depoimentos h2 { max-width:none; }
