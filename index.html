@@ -195,14 +195,13 @@ const trigger = document.querySelector('#registration-trigger');
 const mobileLayout = matchMedia('(max-width: 760px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse)');
 let heroIsVisible = true;
 function updateRegistrationVisibility() {
-  trigger.hidden = !mobileLayout.matches && heroIsVisible;
+  trigger.hidden = heroIsVisible;
 }
 const heroVisibility = new IntersectionObserver(([entry]) => {
   heroIsVisible = entry.isIntersecting;
   updateRegistrationVisibility();
 });
 heroVisibility.observe(document.querySelector('#inicio'));
-mobileLayout.addEventListener('change', updateRegistrationVisibility);
 updateRegistrationVisibility();
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = menuButton.closest('nav');
