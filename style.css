@@ -414,3 +414,14 @@ body:has(#ticket-dialog[open]) { overflow:hidden; }
 @media (min-width:761px) {
   #registration-trigger { padding:18px 34px; min-height:60px; font-size:1.15rem; }
 }
+
+#patrocinadores { background:var(--paper); color:var(--ink); }
+#patrocinadores h2 { text-align:center; }
+.sponsor-logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:650px; margin:auto; }
+.sponsor-logo { display:flex; align-items:center; justify-content:center; min-height:114px; margin:0; padding:22px; border:1px solid #d9e1d8; border-radius:20px 4px; background:white; }
+.sponsor-logo-dark { background:var(--ink); border-color:var(--ink); }
+.sponsor-logo img { display:block; width:100%; height:auto; max-width:240px; }
+@media (max-width:600px) {
+  .sponsor-logos { grid-template-columns:1fr; gap:14px; max-width:310px; }
+  .sponsor-logo { min-height:98px; padding:20px; }
+}
