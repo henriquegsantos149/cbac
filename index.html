@@ -240,6 +240,8 @@ mobileLayout.addEventListener('change', closeMenu);
 let selectedTicket = null;
 let registrationConfirmed = false;
 function openCheckout(ticket) {
+  updateTicketAvailability();
+  if (ticket.closest('article').hidden) return;
   const url = new URL(ticket.dataset.checkout);
   for (const key of [...utmKeys, ...clickIdKeys]) {
     if (attribution[key]) url.searchParams.set(key, attribution[key]);
@@ -376,15 +378,17 @@ function showTicketChoice() {
     button.addEventListener('click', () => openCheckout(button));
   });
   document.getElementById('ticket-dialog-options').replaceChildren(choices);
-  document.getElementById('ticket-dialog-title').textContent = basicTicket.hidden
-    ? 'Continue com o Ingresso Completo' : 'Escolha seu ingresso para o II CBAC';
   const ticketDialog = document.getElementById('ticket-dialog');
   if (!ticketDialog.open) ticketDialog.showModal();
 }
 document.querySelector('#ticket-dialog .registration-close').addEventListener('click', () => {
   document.getElementById('ticket-dialog').close();
 });
-const basicTicketDeadline = Date.parse('2026-12-15T00:00:00-03:00');
+const basicTicketDeadline = Date.parse('2026-12-15T17:00:00-03:00');
+const ticketHeading = document.getElementById('ticket-heading');
+const ticketDescription = ticketHeading.nextElementSibling;
+const initialHeading = ticketHeading.textContent;
+const initialDescription = ticketDescription.textContent;
 let ticketTimer;
 function updateTicketAvailability() {
   clearTimeout(ticketTimer);
@@ -392,6 +396,12 @@ function updateTicketAvailability() {
   basicTicket.hidden = remaining <= 0;
   const modalBasic = document.querySelector('#ticket-dialog .ticket-option:not(.ticket-featured)');
   if (modalBasic) modalBasic.hidden = basicTicket.hidden;
+  document.getElementById('ticket-dialog-title').textContent = basicTicket.hidden
+    ? 'Continue com o Ingresso Completo' : 'Escolha seu ingresso para o II CBAC';
+  ticketHeading.textContent = basicTicket.hidden ? 'Ingresso completo com gravação' : initialHeading;
+  ticketDescription.textContent = basicTicket.hidden
+    ? 'Acompanhe o congresso ao vivo e assista às gravações das palestras. Para participar da oficina, confirme sua presença no check-in.'
+    : initialDescription;
   if (remaining > 0) {
     ticketTimer = setTimeout(updateTicketAvailability, Math.min(remaining, 86400000));
   }
