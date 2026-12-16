@@ -322,7 +322,7 @@ main>p{color:#485d54;margin:14px 0 0}
 .courses-grid{margin-top:36px;grid-template-columns:minmax(0,1fr)}
 .course-info p{margin-top:0}
 .course-title{line-height:1.25}
-.offer, .discount {
+.offer {
     display: inline-block;
     background: #183f33;
     color: #c3f575;
@@ -341,11 +341,6 @@ main>p{color:#485d54;margin:14px 0 0}
     color: #186334;
     font-size: clamp(1.4rem, 3vw, 1.85rem);
     letter-spacing: -.035em;
-}
-.discount {
-    font-size: .82rem;
-    font-weight: 700;
-    padding: 5px 12px;
 }
 @media (max-width: 768px) {
     .course-price {flex-direction: column; gap: 4px}
