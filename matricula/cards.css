@@ -448,7 +448,7 @@ body {padding-bottom:var(--bar-height,80px)}
         padding:7px 3vw calc(7px + env(safe-area-inset-bottom));
         font-size:clamp(12px,3.4vw,15px);
     }
-    .deadline-bar strong{font-size:clamp(12px,3.3vw,15px);text-wrap:balance}
+    .deadline-bar .bonus-copy{font-size:clamp(12px,3.3vw,15px);text-wrap:balance}
     .countdown{
         display:grid;
         grid-template-columns:repeat(3,minmax(0,1fr));
@@ -460,11 +460,4 @@ body {padding-bottom:var(--bar-height,80px)}
     .countdown span+span::before{right:100%;top:1px;font-size:19px}
 }
 .deadline-bar[hidden]{display:none}
-.deadline-bar strong span{
-    display:block;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    font-size:.86em;
-    color:#ffea00;
-    margin-bottom:3px;
-}
+.bonus-copy strong{color:#ffea00}
