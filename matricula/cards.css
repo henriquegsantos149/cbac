@@ -354,8 +354,15 @@ details[open] summary::after{content:" −"}
 @media(max-width:768px){
     nav{padding:8px 0}
     nav img,nav a img{width:94px}
-    main{padding:16px 0;width:94%}
-    h1{font-size:min(6.4vw,28px);gap:5px .25em}
+    main{padding:clamp(24px,4svh,36px) 0;width:94%}
+    h1{
+        flex-direction:column;
+        gap:clamp(10px,1.6svh,15px);
+        font-size:min(6.4vw,28px);
+        line-height:1.24;
+        letter-spacing:-.015em;
+    }
+    h1 .offer{padding:.2em .55em}
     .courses-grid{
         margin-top:clamp(20px,3.5svh,32px);
         gap:clamp(18px,3svh,28px);
