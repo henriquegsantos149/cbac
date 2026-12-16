@@ -342,10 +342,7 @@ main>p{color:#485d54;margin:14px 0 0}
     font-size: clamp(1.4rem, 3vw, 1.85rem);
     letter-spacing: -.035em;
 }
-@media (max-width: 768px) {
-    .course-price {flex-direction: column; gap: 4px}
-    .offer {font-size: 1.06em}
-}
+.mobile-only{display:none}
 .course-grac .course-logo{filter:drop-shadow(0 0 1px #183f33) drop-shadow(0 1px 1px #183f33)}
 .course-details{text-align:left}
 summary.btn{display:block;list-style:none}
@@ -355,11 +352,41 @@ details[open] summary::after{content:" −"}
 .card-content:has(details[open]){align-items:flex-start}
 .carousel-btn{color:white}
 @media(max-width:768px){
-    .card-content{flex-direction:column;padding:25px 16px;gap:20px}
-    .course-logo{width:150px;align-self:center}
-    .course-info{text-align:center;width:100%}
-    .course-title{font-size:1.25rem}
-    .btn{padding:14px 8px;font-size:.85rem}
+    nav{padding:8px 0}
+    nav img,nav a img{width:94px}
+    main{padding:16px 0;width:94%}
+    h1{font-size:min(6.4vw,28px);gap:5px .25em}
+    .courses-grid{
+        margin-top:clamp(20px,3.5svh,32px);
+        gap:clamp(18px,3svh,28px);
+    }
+    .course-card:hover{transform:none;box-shadow:0 4px 10px #183f3310}
+    .course-grac{order:-1}
+    .card-content{
+        display:grid;
+        grid-template-columns:clamp(48px,15vw,72px) minmax(0,1fr);
+        padding:clamp(14px,2.4svh,22px) 4.5%;
+        gap:clamp(10px,1.5svh,14px) 16px;
+    }
+    .course-info{display:contents}
+    .course-category,.course-info>.course-desc,.desktop-label{display:none}
+    .mobile-only{display:inline}
+    .course-details .course-desc{display:block;margin:16px 0}
+    .course-logo{width:100%;align-self:center}
+    .course-title{font-size:clamp(15px,4.3vw,19px);text-align:left;text-wrap:balance;margin:0;align-self:center}
+    .course-price,.btn-primary,.course-details{grid-column:1/-1}
+    .course-price{
+        justify-content:center;
+        gap:4px 16px;
+        font-size:.8rem;
+        margin:0;
+        padding:clamp(6px,1svh,10px) 0;
+        border-block:1px solid #dce6df;
+    }
+    .course-price>*{white-space:nowrap}
+    .btn-primary{box-shadow:none}
+    .course-price strong{font-size:clamp(17px,4.9vw,21px)}
+    .btn{padding:10px 4px;font-size:.8rem;margin:0;min-height:42px;letter-spacing:.5px}
     .course-highlights{gap:8px}
     .highlight-item{padding:10px}
     .highlight-value{font-size:.95rem}

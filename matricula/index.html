@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <script>
+(() => {
+  const deadline = Date.parse('2026-12-21T00:00:00-03:00')
+  let timer
+  function checkDeadline() {
+    clearTimeout(timer)
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) {
+      location.replace('https://www.ambientalpro.com.br/')
+      return
+    }
+    timer = setTimeout(checkDeadline, Math.min(remaining, 86400000))
+  }
+  checkDeadline()
+  window.addEventListener('pageshow', checkDeadline)
+  document.addEventListener('visibilitychange', checkDeadline)
+})()
+</script>
+<script>
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MTZ9NFFN');
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1373287802810243');
@@ -36,9 +54,10 @@ fbq('trackSingle','1373287802810243','PageView');
                 <p class="course-price" id="price-iama" data-base="11970"><span>De <s>R$ 11.970,00</s></span>
                     <strong>por R$ 5.985,00</strong>
                     </p>
-                <a class="btn btn-primary" href="https://pay.voompcreators.com.br/iqTibgaT8y2zQs0l/offer/599eTy">Fazer minha matrícula</a>
+                <a class="btn btn-primary" href="https://pay.voompcreators.com.br/iqTibgaT8y2zQs0l/offer/T2MU9S">Fazer minha matrícula</a>
                 <details class="course-details">
-                    <summary class="btn btn-secondary">Ver grade curricular</summary>
+                    <summary class="btn btn-secondary"><span class="desktop-label">Ver grade curricular</span><span class="mobile-only">Ver detalhes</span></summary>
+                    <p class="course-desc mobile-only">Aprenda a usar IA para analisar dados ambientais, elaborar pareceres técnicos e apoiar processos de licenciamento.</p>
                     <h4>Informações do curso</h4>
                     <div class="course-highlights">
                         <div class="highlight-item">
@@ -161,7 +180,8 @@ fbq('trackSingle','1373287802810243','PageView');
                     </p>
                 <a class="btn btn-primary" href="https://pay.voompcreators.com.br/GbY1N8UpwkBJOSYE/offer/iYRga5">Fazer minha matrícula</a>
                 <details class="course-details">
-                    <summary class="btn btn-secondary">Ver grade curricular</summary>
+                    <summary class="btn btn-secondary"><span class="desktop-label">Ver grade curricular</span><span class="mobile-only">Ver detalhes</span></summary>
+                    <p class="course-desc mobile-only">Estude casos reais para aprender a investigar a contaminação do solo e da água, avaliar riscos e escolher técnicas de remediação.</p>
                     <h4>Informações do curso</h4>
                     <div class="course-highlights">
                         <div class="highlight-item">
