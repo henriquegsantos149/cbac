@@ -399,3 +399,67 @@ details[open] summary::after{content:" −"}
     .highlight-value{font-size:.95rem}
     .faculty-card{flex-basis:min(160px,100%)}
 }
+
+html {scroll-padding-bottom:calc(var(--bar-height,80px) + 12px)}
+body {padding-bottom:var(--bar-height,80px)}
+.deadline-bar {
+    position:fixed;
+    inset:auto 0 0;
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:clamp(12px,3vw,36px);
+    background:#183f33;
+    color:white;
+    border-top:3px solid #ffdf00;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 16px #102e261a;
+    line-height:1.25;
+}
+.countdown {display:flex;gap:clamp(10px,2vw,24px)}
+.countdown span {
+    position:relative;
+    min-width:3.2em;
+    text-align:center;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+}
+.countdown b {
+    display:block;
+    color:#ffea00;
+    text-shadow:0 0 12px #ffda0038;
+    font:700 34px/1.15 Montserrat,Arial,sans-serif;
+    font-variant-numeric:tabular-nums;
+}
+.countdown span+span::before {
+    content:":";
+    position:absolute;
+    top:2px;
+    right:calc(100% + clamp(5px,1vw,12px));
+    transform:translateX(50%);
+    color:#ffdf00;
+    font-size:18px;
+}
+@media(max-width:768px){
+    .deadline-bar{
+        gap:clamp(8px,3vw,20px);
+        padding:7px 3vw calc(7px + env(safe-area-inset-bottom));
+        font-size:clamp(12px,3.4vw,15px);
+    }
+    .deadline-bar strong{white-space:nowrap}
+    .countdown{
+        display:grid;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        width:min(58vw,250px);
+        gap:0;
+    }
+    .countdown span{min-width:0;font-size:clamp(9px,2.4vw,11px);letter-spacing:.02em}
+    .countdown b{font-size:clamp(22px,6.5vw,30px)}
+    .countdown span+span::before{right:100%;top:1px;font-size:19px}
+}
+@media(max-width:520px){
+    .deadline-bar strong span{display:none}
+    .deadline-bar strong::first-letter{text-transform:uppercase}
+}

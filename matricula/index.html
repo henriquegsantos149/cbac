@@ -13,9 +13,16 @@
       location.replace('https://www.ambientalpro.com.br/')
       return
     }
-    timer = setTimeout(checkDeadline, Math.min(remaining, 86400000))
+    const seconds = Math.ceil(remaining / 1000)
+    const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60, seconds % 60]
+    document.querySelectorAll('.countdown b').forEach((digit, index) => {
+      digit.textContent = String(values[index]).padStart(2, '0')
+    })
+    timer = setTimeout(checkDeadline, remaining % 1000 || 1000)
   }
   checkDeadline()
+  document.addEventListener('DOMContentLoaded', checkDeadline)
   window.addEventListener('pageshow', checkDeadline)
   document.addEventListener('visibilitychange', checkDeadline)
 })()
@@ -286,7 +293,21 @@ fbq('trackSingle','1373287802810243','PageView');
     </div>
   </section>
 </main>
+<aside class="deadline-bar" aria-label="Prazo da oferta">
+  <strong><span>Oferta </span>termina em</strong>
+  <div class="countdown" role="timer" aria-label="Tempo restante">
+    <span><b>--</b>dias</span>
+    <span><b>--</b>horas</span>
+    <span><b>--</b>min</span>
+    <span><b>--</b>seg</span>
+  </div>
+</aside>
 <script>
+  const bar = document.querySelector('.deadline-bar')
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px')
+  }).observe(bar)
+
   for (const carousel of document.querySelectorAll('.carousel-container')) {
     const track = carousel.querySelector('.faculty-avatars')
     for (const button of carousel.querySelectorAll('button')) {
