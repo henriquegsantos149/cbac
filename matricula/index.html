@@ -50,14 +50,23 @@ fbq('trackSingle','1373287802810243','PageView');
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MTZ9NFFN" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1373287802810243&amp;ev=PageView&amp;noscript=1"></noscript>
-<header>
-  <nav aria-label="Congresso">
-    <a href="/"><img src="../assets/marca-compacta.webp" alt="Voltar ao CBAC"></a>
-    <img src="../assets/logobranca-compacta.webp" alt="Ambiental Pro">
-  </nav>
-</header>
+<aside class="deadline-bar" hidden aria-label="Prazo do bônus">
+  <div class="bonus-copy">Bônus: <strong>1 ano de PAP 5.0 e F2W</strong></div>
+  <div class="countdown" role="timer" aria-label="Tempo restante">
+    <span><b>--</b>horas</span>
+    <span><b>--</b>min</span>
+    <span><b>--</b>seg</span>
+  </div>
+</aside>
 <main>
-  <h1><span class="offer">50% de desconto</span> <span>na sua pós-graduação</span></h1>
+  <div class="hero">
+    <a class="seal seal-cbac" href="/"><img src="../assets/marca-compacta.webp" width="300" height="108" alt="CBAC – voltar ao site do congresso"></a>
+    <div class="hero-copy">
+      <h1><span class="offer">50% de desconto</span> <span>na sua pós-graduação</span></h1>
+      <p class="hero-sub">Desconto exclusivo para participantes do II Congresso Brasileiro de Áreas Contaminadas</p>
+    </div>
+    <span class="seal seal-ap"><img src="../assets/logobranca-compacta.webp" width="435" height="71" alt="Ambiental Pro"></span>
+  </div>
   <section class="courses-grid" aria-label="Pós-graduações disponíveis">
     <div class="course-card course-grac">
         <div class="card-content">
@@ -69,7 +78,7 @@ fbq('trackSingle','1373287802810243','PageView');
                 <p class="course-desc">Estude casos reais para aprender a investigar a contaminação do solo e da água, avaliar riscos e escolher técnicas de remediação.</p>
                 <p class="course-price" id="price-grac" data-base="9700"><span>De <s>R$ 9.700,00</s> por até</span>
                     <strong>18x de R$ 350,35</strong>
-                    <span>ou R$ 4.850,00 à vista</span></p>
+                    <span>ou <b>R$ 4.850,00 à vista</b></span></p>
                 <a class="btn btn-primary" href="https://pay.voompcreators.com.br/GbY1N8UpwkBJOSYE/offer/iYRga5">Fazer minha matrícula</a>
                 <details class="course-details">
                     <summary class="btn btn-secondary"><span class="desktop-label">Ver grade curricular</span><span class="mobile-only">Ver detalhes</span></summary>
@@ -185,7 +194,7 @@ fbq('trackSingle','1373287802810243','PageView');
                 <p class="course-desc">Aprenda a usar IA para analisar dados ambientais, elaborar pareceres técnicos e apoiar processos de licenciamento.</p>
                 <p class="course-price" id="price-iama" data-base="11970"><span>De <s>R$ 11.970,00</s> por até</span>
                     <strong>18x de R$ 432,33</strong>
-                    <span>ou R$ 5.985,00 à vista</span></p>
+                    <span>ou <b>R$ 5.985,00 à vista</b></span></p>
                 <a class="btn btn-primary" href="https://pay.voompcreators.com.br/iqTibgaT8y2zQs0l/offer/T2MU9S">Fazer minha matrícula</a>
                 <details class="course-details">
                     <summary class="btn btn-secondary"><span class="desktop-label">Ver grade curricular</span><span class="mobile-only">Ver detalhes</span></summary>
@@ -301,14 +310,6 @@ fbq('trackSingle','1373287802810243','PageView');
     </div>
   </section>
 </main>
-<aside class="deadline-bar" hidden aria-label="Prazo do bônus">
-  <div class="bonus-copy">Bônus: <strong>1 ano de PAP 5.0 e F2W</strong></div>
-  <div class="countdown" role="timer" aria-label="Tempo restante">
-    <span><b>--</b>horas</span>
-    <span><b>--</b>min</span>
-    <span><b>--</b>seg</span>
-  </div>
-</aside>
 <script>
   const bar = document.querySelector('.deadline-bar')
   new ResizeObserver(() => {

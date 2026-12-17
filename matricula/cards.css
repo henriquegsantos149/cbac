@@ -8,11 +8,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5ef;color:#183f33;font:16px/1.55 Poppins,Arial,sans-serif}
-header{background:#183f33}
-nav,main{width:min(1040px,90%);margin:auto}
-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-nav img{display:block;width:124px}
-nav a img{width:116px}
+main{width:min(1040px,90%);margin:auto}
 main{padding:clamp(32px,5vw,64px) 0;text-align:center}
 h1,h2{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.035em;line-height:1.1;margin:0}
 h1 {
@@ -351,25 +347,52 @@ summary::after{content:" ＋"}
 details[open] summary::after{content:" −"}
 .card-content:has(details[open]){align-items:flex-start}
 .carousel-btn{color:white}
+.course-price{flex-direction:column;align-items:flex-start;gap:2px}
 .course-price strong{white-space:nowrap;line-height:1.15}
-.course-price>span:last-child{flex-basis:100%}
+.course-price b{color:#183f33;font-weight:700}
+/* Hero com selos */
+.hero{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    gap:clamp(20px,3vw,40px);
+}
+.hero-copy{min-width:0}
+.hero h1{flex-direction:column}
+.hero-sub{margin:18px auto 0;max-width:34em;color:#485d54;font-size:clamp(15px,1.6vw,18px);line-height:1.4;text-wrap:balance}
+.seal{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:clamp(120px,15vw,170px);
+    padding:14px 16px;
+    border-radius:18px 0;
+    box-shadow:0 6px 18px #183f3314;
+}
+.seal img{display:block;width:100%;height:auto}
+.seal-cbac{justify-self:end;background:#fff;border:1px solid #dce6df}
+.seal-ap{justify-self:start;background:#183f33;padding-block:22px}
 @media(min-width:960px){
     .courses-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
     .courses-grid:has(details[open]){align-items:start}
+    .course-card{display:flex;flex-direction:column}
     .card-content,.card-content:has(details[open]){
         flex-direction:column;
         align-items:stretch;
-        height:100%;
+        flex:1;
         padding:36px 32px;
         gap:24px;
     }
     .course-logo{width:170px;height:130px;max-height:none;align-self:center}
     .course-info{flex:1}
-    .course-price{margin-top:auto}
+    .course-info .course-price{margin-top:auto}
 }
 @media(max-width:768px){
-    nav{padding:8px 0}
-    nav img,nav a img{width:94px}
+    .hero{grid-template-columns:repeat(2,auto);justify-content:center;gap:14px 12px}
+    .hero-copy{grid-column:1/-1;grid-row:2}
+    .seal{width:112px;padding:8px 12px;justify-self:auto}
+    .seal-ap{padding-block:13px}
+    .hero-sub{font-size:clamp(13px,3.6vw,15px);margin-top:12px}
     main{padding:clamp(24px,4svh,36px) 0;width:94%}
     h1{
         flex-direction:column;
@@ -398,7 +421,7 @@ details[open] summary::after{content:" −"}
     .course-title{font-size:clamp(15px,4.3vw,19px);text-align:left;text-wrap:balance;margin:0;align-self:center}
     .course-price,.btn-primary,.course-details{grid-column:1/-1}
     .course-price{
-        justify-content:center;
+        align-items:center;
         gap:4px 16px;
         font-size:.8rem;
         margin:0;
@@ -415,11 +438,10 @@ details[open] summary::after{content:" −"}
     .faculty-card{flex-basis:min(160px,100%)}
 }
 
-html {scroll-padding-bottom:calc(var(--bar-height,80px) + 12px)}
-body {padding-bottom:var(--bar-height,80px)}
+html {scroll-padding-top:calc(var(--bar-height,80px) + 12px)}
 .deadline-bar {
-    position:fixed;
-    inset:auto 0 0;
+    position:sticky;
+    top:0;
     z-index:20;
     display:flex;
     justify-content:center;
@@ -427,9 +449,9 @@ body {padding-bottom:var(--bar-height,80px)}
     gap:clamp(12px,3vw,36px);
     background:#183f33;
     color:white;
-    border-top:3px solid #ffdf00;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    box-shadow:0 -4px 16px #102e261a;
+    border-bottom:3px solid #ffdf00;
+    padding:10px 12px;
+    box-shadow:0 4px 16px #102e261a;
     line-height:1.25;
 }
 .countdown {display:flex;gap:clamp(10px,2vw,24px)}
@@ -460,7 +482,7 @@ body {padding-bottom:var(--bar-height,80px)}
 @media(max-width:768px){
     .deadline-bar{
         gap:clamp(8px,3vw,20px);
-        padding:7px 3vw calc(7px + env(safe-area-inset-bottom));
+        padding:7px 3vw;
         font-size:clamp(12px,3.4vw,15px);
     }
     .deadline-bar .bonus-copy{
