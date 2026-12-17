@@ -351,6 +351,22 @@ summary::after{content:" ＋"}
 details[open] summary::after{content:" −"}
 .card-content:has(details[open]){align-items:flex-start}
 .carousel-btn{color:white}
+.course-price strong{white-space:nowrap;line-height:1.15}
+.course-price>span:last-child{flex-basis:100%}
+@media(min-width:960px){
+    .courses-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+    .courses-grid:has(details[open]){align-items:start}
+    .card-content,.card-content:has(details[open]){
+        flex-direction:column;
+        align-items:stretch;
+        height:100%;
+        padding:36px 32px;
+        gap:24px;
+    }
+    .course-logo{width:170px;height:130px;max-height:none;align-self:center}
+    .course-info{flex:1}
+    .course-price{margin-top:auto}
+}
 @media(max-width:768px){
     nav{padding:8px 0}
     nav img,nav a img{width:94px}
@@ -368,7 +384,6 @@ details[open] summary::after{content:" −"}
         gap:clamp(18px,3svh,28px);
     }
     .course-card:hover{transform:none;box-shadow:0 4px 10px #183f3310}
-    .course-grac{order:-1}
     .card-content{
         display:grid;
         grid-template-columns:clamp(48px,15vw,72px) minmax(0,1fr);
@@ -390,7 +405,7 @@ details[open] summary::after{content:" −"}
         padding:clamp(6px,1svh,10px) 0;
         border-block:1px solid #dce6df;
     }
-    .course-price>*{white-space:nowrap}
+    .course-price>*{white-space:nowrap;text-align:center}
     .btn-primary{box-shadow:none}
     .course-price strong{font-size:clamp(17px,4.9vw,21px)}
     .btn{padding:10px 4px;font-size:.8rem;margin:0;min-height:42px;letter-spacing:.5px}
