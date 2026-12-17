@@ -350,28 +350,9 @@ details[open] summary::after{content:" −"}
 .course-price{flex-direction:column;align-items:flex-start;gap:2px}
 .course-price strong{white-space:nowrap;line-height:1.15}
 .course-price b{color:#183f33;font-weight:700}
-/* Hero com selos */
-.hero{
-    display:grid;
-    grid-template-columns:auto minmax(0,1fr) auto;
-    align-items:center;
-    gap:clamp(20px,3vw,40px);
-}
-.hero-copy{min-width:0}
+/* Hero */
 .hero h1{flex-direction:column}
 .hero-sub{margin:18px auto 0;max-width:34em;color:#485d54;font-size:clamp(15px,1.6vw,18px);line-height:1.4;text-wrap:balance}
-.seal{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:clamp(120px,15vw,170px);
-    padding:14px 16px;
-    border-radius:18px 0;
-    box-shadow:0 6px 18px #183f3314;
-}
-.seal img{display:block;width:100%;height:auto}
-.seal-cbac{justify-self:end;background:#fff;border:1px solid #dce6df}
-.seal-ap{justify-self:start;background:#183f33;padding-block:22px}
 @media(min-width:960px){
     .courses-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
     .courses-grid:has(details[open]){align-items:start}
@@ -388,10 +369,6 @@ details[open] summary::after{content:" −"}
     .course-info .course-price{margin-top:auto}
 }
 @media(max-width:768px){
-    .hero{grid-template-columns:repeat(2,auto);justify-content:center;gap:14px 12px}
-    .hero-copy{grid-column:1/-1;grid-row:2}
-    .seal{width:112px;padding:8px 12px;justify-self:auto}
-    .seal-ap{padding-block:13px}
     .hero-sub{font-size:clamp(13px,3.6vw,15px);margin-top:12px}
     main{padding:clamp(24px,4svh,36px) 0;width:94%}
     h1{
@@ -443,17 +420,30 @@ html {scroll-padding-top:calc(var(--bar-height,80px) + 12px)}
     position:sticky;
     top:0;
     z-index:20;
-    display:flex;
-    justify-content:center;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
     align-items:center;
-    gap:clamp(12px,3vw,36px);
+    gap:16px;
     background:#183f33;
     color:white;
     border-bottom:3px solid #ffdf00;
-    padding:10px 12px;
+    padding:10px max(5vw,calc((100% - 1040px) / 2));
     box-shadow:0 4px 16px #102e261a;
     line-height:1.25;
 }
+.deadline {display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);grid-column:2}
+.seal {
+    justify-self:start;
+    display:flex;
+    width:clamp(104px,11vw,128px);
+    padding:8px 12px;
+    background:#fff;
+    border:1px solid #dce6df;
+    border-radius:14px 0;
+    box-shadow:0 6px 18px #0000001f;
+}
+.seal img {display:block;width:100%;height:auto}
+.bar-ap {justify-self:end;grid-column:3;display:block;width:clamp(120px,12vw,150px);height:auto}
 .countdown {display:flex;gap:clamp(10px,2vw,24px)}
 .countdown span {
     position:relative;
@@ -481,8 +471,16 @@ html {scroll-padding-top:calc(var(--bar-height,80px) + 12px)}
 }
 @media(max-width:768px){
     .deadline-bar{
+        grid-template-columns:1fr 1fr;
+        gap:8px 12px;
+        padding:8px 3vw;
+    }
+    .seal{width:84px;padding:5px 8px;border-radius:10px 0}
+    .bar-ap{grid-column:2;width:112px}
+    .deadline{
+        grid-column:1/-1;
+        grid-row:2;
         gap:clamp(8px,3vw,20px);
-        padding:7px 3vw;
         font-size:clamp(12px,3.4vw,15px);
     }
     .deadline-bar .bonus-copy{
@@ -506,11 +504,11 @@ html {scroll-padding-top:calc(var(--bar-height,80px) + 12px)}
     .countdown b{font-size:clamp(22px,6.5vw,30px)}
     .countdown span+span::before{right:100%;top:1px;font-size:19px}
 }
-.deadline-bar[hidden]{display:none}
+.deadline[hidden]{display:none}
 .bonus-copy strong{color:#ffea00}
 
 @media(max-width:339px){
-    .deadline-bar{flex-direction:column;gap:4px}
+    .deadline{flex-direction:column;gap:4px}
     .bonus-copy strong{display:inline;white-space:normal}
     .deadline-bar .bonus-copy{text-align:center}
     .countdown{flex:none;width:160px}

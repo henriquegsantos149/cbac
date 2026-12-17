@@ -15,7 +15,7 @@
       return
     }
     const remaining = bonusEnd - now
-    const banner = document.querySelector('.deadline-bar')
+    const banner = document.querySelector('.deadline')
     if (banner) banner.hidden = remaining <= 0
     if (remaining <= 0) {
       timer = setTimeout(checkDeadline, Math.min(redirectAt - now, 86400000))
@@ -50,22 +50,22 @@ fbq('trackSingle','1373287802810243','PageView');
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MTZ9NFFN" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1373287802810243&amp;ev=PageView&amp;noscript=1"></noscript>
-<aside class="deadline-bar" hidden aria-label="Prazo do bônus">
-  <div class="bonus-copy">Bônus: <strong>1 ano de PAP 5.0 e F2W</strong></div>
-  <div class="countdown" role="timer" aria-label="Tempo restante">
-    <span><b>--</b>horas</span>
-    <span><b>--</b>min</span>
-    <span><b>--</b>seg</span>
+<aside class="deadline-bar" aria-label="Prazo do bônus">
+  <a class="seal seal-cbac" href="/"><img src="../assets/marca-compacta.webp" width="300" height="108" alt="CBAC – voltar ao site do congresso"></a>
+  <div class="deadline" hidden>
+    <div class="bonus-copy">Bônus: <strong>1 ano de PAP 5.0 e F2W</strong></div>
+    <div class="countdown" role="timer" aria-label="Tempo restante">
+      <span><b>--</b>horas</span>
+      <span><b>--</b>min</span>
+      <span><b>--</b>seg</span>
+    </div>
   </div>
+  <img class="bar-ap" src="../assets/logobranca-compacta.webp" width="435" height="71" alt="Ambiental Pro">
 </aside>
 <main>
   <div class="hero">
-    <a class="seal seal-cbac" href="/"><img src="../assets/marca-compacta.webp" width="300" height="108" alt="CBAC – voltar ao site do congresso"></a>
-    <div class="hero-copy">
-      <h1><span class="offer">50% de desconto</span> <span>na sua pós-graduação</span></h1>
-      <p class="hero-sub">Desconto exclusivo para participantes do II Congresso Brasileiro de Áreas Contaminadas</p>
-    </div>
-    <span class="seal seal-ap"><img src="../assets/logobranca-compacta.webp" width="435" height="71" alt="Ambiental Pro"></span>
+    <h1><span class="offer">50% de desconto</span> <span>na sua pós-graduação</span></h1>
+    <p class="hero-sub">Desconto exclusivo para participantes do II Congresso Brasileiro de Áreas Contaminadas</p>
   </div>
   <section class="courses-grid" aria-label="Pós-graduações disponíveis">
     <div class="course-card course-grac">
