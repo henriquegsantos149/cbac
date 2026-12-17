@@ -347,7 +347,7 @@ summary::after{content:" ＋"}
 details[open] summary::after{content:" −"}
 .card-content:has(details[open]){align-items:flex-start}
 .carousel-btn{color:white}
-.course-price{flex-direction:column;align-items:flex-start;gap:2px}
+.course-price{flex-direction:column;align-items:center;gap:2px;text-align:center}
 .course-price strong{white-space:nowrap;line-height:1.15}
 .course-price b{color:#183f33;font-weight:700}
 /* Hero */
