@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=https://www.ambientalpro.com.br/">
+<script>location.replace('https://www.ambientalpro.com.br/' + location.search)</script>
 <script>
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MTZ9NFFN');
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -28,7 +30,7 @@ fbq('trackSingle','1373287802810243','PageView');
 <a href="#publico">Público-alvo</a>
 <a href="#programacao">Programação</a>
 <a href="#certificado">Certificado</a>
-<a href="#ingressos">Ingressos</a>
+
 <a href="#faq">FAQ</a>
 
 </div>
@@ -119,20 +121,6 @@ fbq('trackSingle','1373287802810243','PageView');
   </div>
   </div>
 </section>
-<section id="ingressos"><div class="wrap"><h2 id="ticket-heading" tabindex="-1">Escolha como quer participar</h2>
-<p>Participe ao vivo ou escolha o Completo para também ter acesso à gravação das palestras. A oficina está incluída nas duas opções, mediante confirmação no check-in.</p>
-<div class="ticket-options"><article class="ticket-option" id="ingresso-basico" hidden>
-<h3>Ingresso Básico</h3>
-<p class="ticket-price">R$ 147<small>,00</small></p>
-<ul><li>Palestras ao vivo em 15, 16 e 17 de dezembro</li><li>Oficina incluída mediante confirmação no check-in</li><li>Para acompanhar a programação ao vivo, sem acesso à gravação</li></ul>
-<button class="ticket-cta" type="button" data-checkout="https://pay.voompcreators.com.br/PwEcLCCIvnASmsy4/offer/LoHjl8">Quero participar ao vivo</button>
-</article><article class="ticket-option ticket-featured">
-<span class="ticket-recording">Com gravação</span>
-<h3>Ingresso Completo</h3>
-<p class="ticket-price">R$ 197<small>,00</small></p>
-<ul><li>Palestras ao vivo em 15, 16 e 17 de dezembro</li><li>Oficina incluída mediante confirmação no check-in</li><li>Gravação das palestras para rever e retomar os conteúdos</li></ul>
-<button class="ticket-cta" type="button" data-checkout="https://pay.voompcreators.com.br/PwEcLCCIvnASmsy4/offer/ySaNWa">Quero ao vivo + gravação</button>
-</article></div></div></section>
 <section id="patrocinadores" aria-labelledby="patrocinadores-titulo">
   <div class="wrap">
     <h2 id="patrocinadores-titulo">Patrocinadores</h2>
@@ -147,7 +135,7 @@ fbq('trackSingle','1373287802810243','PageView');
   <details><summary>Quando acontecem as palestras?</summary><p>Nos dias 15, 16 e 17 de dezembro, das 17h às 21h. Veja a <a href="#programacao">programação por dia</a>.</p></details>
   <details><summary>Qual é o tema desta edição?</summary><p>O II CBAC aborda o uso de inteligência artificial e dados para apoiar decisões na investigação, avaliação de risco e remediação de áreas contaminadas.</p></details>
   <details><summary>Como confirmo minha participação na oficina?</summary><p>A oficina será ministrada por Henrique Gonzalez em 17/12/2026, das 17h às 18h50, e já está incluída no ingresso. Confirme sua participação no formulário de check-in.</p></details>
-  <details><summary>Qual ingresso dá acesso à gravação?</summary><p>O ingresso de R$ 197,00 inclui acesso à gravação. <a href="#ingressos">Ver ingressos disponíveis</a>.</p></details>
+  <details><summary>Qual ingresso dá acesso à gravação?</summary><p>O ingresso de R$ 197,00 inclui acesso à gravação.</p></details>
   <details><summary>Como obtenho informações sobre o certificado?</summary><p>A organização orienta sobre os critérios de participação e a emissão do documento. Fale com a equipe pelo <a href="https://wa.me/5521985047457">WhatsApp</a>.</p></details>
   </div></div>
 </section>
@@ -168,16 +156,8 @@ fbq('trackSingle','1373287802810243','PageView');
 <dialog id="registration-dialog" aria-labelledby="registration-title">
   <button type="button" class="registration-close" aria-label="Fechar formulário" autofocus>×</button>
 </dialog>
-<dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title">
-  <button type="button" class="registration-close" aria-label="Fechar escolha de ingressos" autofocus>×</button>
-  <div class="ticket-dialog-content">
-    <h2 id="ticket-dialog-title">Escolha seu ingresso para o II CBAC</h2>
-    <p>Escolha a opção que combina com a sua rotina.</p>
-    <div id="ticket-dialog-options"></div>
-  </div>
-</dialog>
 <script type="module">
-import { readUTMs, utmKeys, readClickIds, clickIdKeys } from './lib/attribution.js';
+import { readUTMs, utmKeys } from './lib/attribution.js';
 const interestForm = document.querySelector('#hero-form');
 const phoneInput = interestForm.elements.telefone;
 function formatPhone() {
@@ -237,19 +217,7 @@ navigation.addEventListener('focusout', event => {
   if (!navigation.contains(event.relatedTarget)) closeMenu();
 });
 mobileLayout.addEventListener('change', closeMenu);
-let selectedTicket = null;
-let registrationConfirmed = false;
-function openCheckout(ticket) {
-  updateTicketAvailability();
-  if (ticket.closest('article').hidden) return;
-  const url = new URL(ticket.dataset.checkout);
-  for (const key of [...utmKeys, ...clickIdKeys]) {
-    if (attribution[key]) url.searchParams.set(key, attribution[key]);
-  }
-  location.assign(url.href);
-}
 function positionRegistration() {
-  if (dialog.open && selectedTicket) return;
   if (mobileLayout.matches) {
     dialog.append(interestForm);
   } else {
@@ -261,28 +229,9 @@ positionRegistration();
 mobileLayout.addEventListener('change', positionRegistration);
 dialog.addEventListener('close', () => {
   if (dialog.open) return;
-  selectedTicket = null;
   positionRegistration();
 });
-document.querySelectorAll('.ticket-cta').forEach(ticket => {
-  ticket.addEventListener('click', () => {
-    updateTicketAvailability();
-    if (ticket.closest('article').hidden) return;
-    if (registrationConfirmed) {
-      openCheckout(ticket);
-      return;
-    }
-    selectedTicket = ticket;
-    dialog.append(interestForm);
-    dialog.showModal();
-  });
-});
 trigger.addEventListener('click', () => {
-  selectedTicket = null;
-  if (registrationConfirmed) {
-    showTicketChoice();
-    return;
-  }
   dialog.append(interestForm);
   dialog.showModal();
 });
@@ -301,21 +250,12 @@ window.addEventListener('pageshow', atualizarArea);
 atualizarArea();
 let attribution = {};
 try { attribution = readUTMs(Object.entries(JSON.parse(sessionStorage.getItem('cbac_utm') || '{}') || {})); } catch {}
-let clickIds = {};
-try { clickIds = readClickIds(Object.entries(JSON.parse(sessionStorage.getItem('cbac_click_ids') || '{}') || {})); } catch {}
 const searchParams = new URLSearchParams(location.search);
-const incomingClickIds = readClickIds(searchParams);
 const campaignParams = readUTMs(searchParams);
-// Uma nova campanha ou clique inicia uma atribuição sem IDs de anúncios anteriores.
-if (Object.keys(campaignParams).length || Object.keys(incomingClickIds).length) {
-  clickIds = incomingClickIds;
-  try { sessionStorage.setItem('cbac_click_ids', JSON.stringify(clickIds)); } catch {}
-}
-if (Object.keys(campaignParams).length || Object.keys(incomingClickIds).length) {
+if (Object.keys(campaignParams).length) {
   attribution = campaignParams;
   try { sessionStorage.setItem('cbac_utm', JSON.stringify(attribution)); } catch {}
 }
-attribution = { ...attribution, ...clickIds };
 interestForm.addEventListener('submit', async event => {
   event.preventDefault();
   const button = interestForm.querySelector('button');
@@ -343,22 +283,9 @@ interestForm.addEventListener('submit', async event => {
       window.dataLayer.push({ event: 'cbac_lead', form_id: 'hero-form' });
       if (typeof window.fbq === 'function') window.fbq('trackSingle', '1373287802810243', 'Lead');
     } catch { /* A confirmação do cadastro não depende dos serviços de rastreamento. */ }
-    registrationConfirmed = true;
     interestForm.reset();
     atualizarArea();
     status.textContent = 'Cadastro recebido!';
-    updateTicketAvailability();
-    if (dialog.open && selectedTicket && !selectedTicket.closest('article').hidden) {
-      openCheckout(selectedTicket);
-      return;
-    }
-    if (dialog.open) {
-      // Aguarda a devolução do foco e a reposição do formulário antes de navegar.
-      dialog.addEventListener('close', showTicketChoice, { once: true });
-      dialog.close();
-    } else {
-      showTicketChoice();
-    }
   } catch (error) {
     const publicErrors = ['Confira os dados informados.', 'Cadastro temporariamente indisponível.', 'Não foi possível concluir o cadastro.'];
     status.textContent = publicErrors.includes(error.message) ? error.message : 'Não foi possível enviar. Tente novamente em instantes.';
@@ -369,47 +296,6 @@ interestForm.addEventListener('submit', async event => {
     button.textContent = buttonLabel;
   }
 });
-const basicTicket = document.getElementById('ingresso-basico');
-function showTicketChoice() {
-  updateTicketAvailability();
-  const choices = document.querySelector('#ingressos .ticket-options').cloneNode(true);
-  choices.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-  choices.querySelectorAll('.ticket-cta').forEach(button => {
-    button.addEventListener('click', () => openCheckout(button));
-  });
-  document.getElementById('ticket-dialog-options').replaceChildren(choices);
-  const ticketDialog = document.getElementById('ticket-dialog');
-  if (!ticketDialog.open) ticketDialog.showModal();
-}
-document.querySelector('#ticket-dialog .registration-close').addEventListener('click', () => {
-  document.getElementById('ticket-dialog').close();
-});
-const basicTicketDeadline = Date.parse('2026-12-15T17:00:00-03:00');
-const ticketHeading = document.getElementById('ticket-heading');
-const ticketDescription = ticketHeading.nextElementSibling;
-const initialHeading = ticketHeading.textContent;
-const initialDescription = ticketDescription.textContent;
-let ticketTimer;
-function updateTicketAvailability() {
-  clearTimeout(ticketTimer);
-  const remaining = basicTicketDeadline - Date.now();
-  basicTicket.hidden = remaining <= 0;
-  const modalBasic = document.querySelector('#ticket-dialog .ticket-option:not(.ticket-featured)');
-  if (modalBasic) modalBasic.hidden = basicTicket.hidden;
-  document.getElementById('ticket-dialog-title').textContent = basicTicket.hidden
-    ? 'Continue com o Ingresso Completo' : 'Escolha seu ingresso para o II CBAC';
-  ticketHeading.textContent = basicTicket.hidden ? 'Ingresso completo com gravação' : initialHeading;
-  ticketDescription.textContent = basicTicket.hidden
-    ? 'Acompanhe o congresso ao vivo e assista às gravações das palestras. Para participar da oficina, confirme sua presença no check-in.'
-    : initialDescription;
-  if (remaining > 0) {
-    ticketTimer = setTimeout(updateTicketAvailability, Math.min(remaining, 86400000));
-  }
-}
-updateTicketAvailability();
-window.addEventListener('pageshow', updateTicketAvailability);
-document.addEventListener('visibilitychange', updateTicketAvailability);
-
 const header = document.querySelector('header');
 function updateHeaderHeight() {
   document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');

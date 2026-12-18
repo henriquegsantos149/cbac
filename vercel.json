@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "https://www.ambientalpro.com.br/", "permanent": false },
+    { "source": "/index.html", "destination": "https://www.ambientalpro.com.br/", "permanent": false }
+  ]
+}
